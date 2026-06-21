@@ -1,0 +1,155 @@
+body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+}
+
+/* 3D Canvas Background */
+#webgl-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none; /* Let clicks pass through to UI */
+}
+
+/* Glassmorphism utilities */
+.glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 130, 118, 0.6), 0 20px 40px -10px rgba(0, 130, 118, 0.4);
+    border-color: rgba(0, 130, 118, 0.5);
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Text Gradient */
+.text-gradient {
+    background: linear-gradient(135deg, #0d9488, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Custom Minimal Dot Cursor */
+* {
+    cursor: none !important;
+}
+
+#cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: #0d9488;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999999;
+    transition: width 0.2s ease-out, height 0.2s ease-out, background-color 0.2s ease-out;
+    will-change: transform;
+}
+
+#cursor-dot.hover-state {
+    width: 14px;
+    height: 14px;
+    background-color: #0f172a;
+    opacity: 0.8;
+}
+
+/* Dark Mode Styles */
+html.dark body {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+html.dark .glass-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .glass-nav {
+    background: rgba(15, 23, 42, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.dark .text-primary {
+    color: #f8fafc;
+}
+
+html.dark .text-secondary {
+    color: #94a3b8;
+}
+
+html.dark .bg-primary {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+html.dark .bg-white\/50 {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.dark .bg-slate-100, html.dark .bg-accentLight {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark .border-slate-300 {
+    border-color: #334155;
+}
+
+html.dark .divide-slate-200\/50 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark #cursor-dot.hover-state {
+    background-color: #f8fafc;
+}
